@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toast Notification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Toast Notification</h1>
+
+        <button id="success">Success</button>
+        <button id="error">Error</button>
+        <button id="info">Info</button>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        let success=document.querySelector("#success")
+        let info=document.querySelector("#info")
+        let error=document.querySelector("#error")
+        let container = document.querySelector("#toast-container");
+        function showTost(massage){
+        let toast=document.createElement("div") 
+        toast.innerText = massage;
+        container.appendChild(toast)
+        toast.className = "toast";
+        setTimeout(function() {
+        toast.remove();
+    }, 2000);
+        }
+        success.addEventListener("click", function() {
+         showTost("Data saved successfully")
+});
+        error.addEventListener("click", function() {
+         showTost("something is wrong")
+});
+        info.addEventListener("click", function() {
+         showTost("Welcome! Here is some information.")
+});
+    </script>
+</body>
+
+</html>
